@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Vexra Client</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A client and launcher for Minecraft: Java Edition 1.8.9, made for the players of the Vexra practice server.">
+<meta name="description" content="A client and launcher for Minecraft: Java Edition 1.8.9 and 1.7.10, made for the players of the Vexra practice server.">
 <meta name="theme-color" content="#061012">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='36' fill='%2300AAAA'/%3E%3Cpath fill='%23061012' d='M20 30h48l29 60.7V168H86zM180 30h-48l-29 60.7V168h11z'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--ground:#061012;--card:#0e1a1d;--line:#1e2f33;--text:#f1f5f6;--muted:#a9b7bb;--main:#00aaaa;--bright:#55ffff;--sign:Bahnschrift,"DIN Alternate","Avenir Next Condensed","Segoe UI",system-ui,sans-serif}
+:root{color-scheme:dark;--ground:#061012;--card:#0e1a1d;--line:#1e2f33;--text:#f1f5f6;--muted:#a9b7bb;--main:#dfe5e8;--bright:#ffffff;--sign:Bahnschrift,"DIN Alternate","Avenir Next Condensed","Segoe UI",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--ground);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
@@ -24,8 +24,10 @@ img{display:block;max-width:100%;height:auto}
 .hero{position:relative;isolation:isolate;overflow:clip;padding-bottom:clamp(48px,7vw,96px)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0610128c,#06101299 55%,var(--ground)),linear-gradient(90deg,#061012e6,#06101266 60%,#06101226),url(background.jpg) center/cover}
 nav{display:flex;align-items:center;gap:28px;padding-block:22px}
-nav b{display:flex;align-items:center;gap:12px;margin-right:auto;font:700 22px/1 var(--sign);letter-spacing:.16em}
-nav svg{width:30px}
+nav b{display:flex;align-items:center;gap:4px;margin-right:auto;font:700 22px/1 var(--sign);letter-spacing:.16em}
+nav svg{height:.72em;width:auto}
+h1 svg{height:.72em;width:auto;margin-right:.03em}
+.read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 nav a{color:var(--text);text-decoration:none;padding-block:10px}
 nav a:hover{color:var(--bright)}
 .first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(28px,5vw,72px)}
@@ -55,7 +57,7 @@ footer p{max-width:80ch}
 @media(max-width:520px){
 body{font-size:16px}
 nav{gap:18px}
-nav b{font-size:19px;gap:10px}
+nav b{font-size:19px}
 nav a{font-size:15px}
 .first p{font-size:18px}
 }
@@ -65,15 +67,15 @@ nav a{font-size:15px}
 <body>
 <header class="hero">
   <nav class="in" aria-label="Page">
-    <b><svg viewBox="20 30 160 138" aria-hidden="true"><path fill="#00aaaa" d="M20 30h48l29 60.7V168H86zM180 30h-48l-29 60.7V168h11z"/></svg>VEXRA</b>
+    <b><svg viewBox="20 30 160 138" aria-hidden="true"><path fill="#fff" d="M20 30h48l29 60.7V168H86zM180 30h-48l-29 60.7V168h11z"/></svg><span aria-hidden="true">EXRA</span><span class="read">Vexra</span></b>
     <a href="#login">Login</a>
     <a href="#mods">Mods</a>
     <a href="#data">Your data</a>
   </nav>
   <div class="in first">
     <div>
-      <h1>Vexra Client</h1>
-      <p>A client and launcher for Minecraft: Java Edition 1.8.9, made for the players of the Vexra practice server.</p>
+      <h1><span aria-hidden="true"><svg viewBox="20 30 160 138"><path fill="#fff" d="M20 30h48l29 60.7V168H86z"/><path fill="#bfc8cc" d="M180 30h-48l-29 60.7V168h11z"/></svg>exra Client</span><span class="read">Vexra Client</span></h1>
+      <p>A client and launcher for Minecraft: Java Edition 1.8.9 and 1.7.10, made for the players of the Vexra practice server.</p>
       <p class="state"><strong>Not out yet</strong>The download will be here once logging in is approved by Mojang.</p>
     </div>
     <img class="shot" src="launcher.jpg" width="1000" height="584" alt="The Vexra Launcher: a window with the V logo and a button that says Log in with your Microsoft account.">
@@ -85,20 +87,20 @@ nav a{font-size:15px}
   <div class="in">
     <h2>You need your own Minecraft account</h2>
     <ol>
-      <li><h3>Log in with Microsoft</h3><p>The launcher opens Microsoft's own login page in your browser. It never sees your password.</p></li>
+      <li><h3>Log in with Microsoft</h3><p>The launcher opens Microsoft's own login page in your browser. It never sees your password. Add more accounts the same way and switch between them, also in the game.</p></li>
       <li><h3>It checks that you own the game</h3><p>Minecraft's servers confirm that the account has Java Edition. Without that, the game does not start.</p></li>
-      <li><h3>Play</h3><p>The launcher gets Minecraft 1.8.9 from Mojang's servers, checks every file and starts it. The game itself is not part of our download.</p></li>
+      <li><h3>Play</h3><p>The launcher gets Minecraft from Mojang's servers, checks every file and starts it. The game itself is not part of our download.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="mods" id="mods">
   <div class="in">
-    <img class="shot" src="mods.jpg" width="1600" height="900" loading="lazy" alt="The mod menu in the game, with a switch for each mod: FPS Boost, Particles, World Details, FPS, CPS, Ping, Keystrokes, Combo, Reach Display, Armour Status, Potion Effects and Pot Counter.">
+    <img class="shot" src="mods.jpg" width="1600" height="900" loading="lazy" alt="The mod menu in the game, with a switch for each mod: FPS Boost, Particles, World Details, FPS, CPS, Ping, Keystrokes, Combo, Reach Display, Pearl Cooldown, Armour Status and Potion Effects.">
     <div>
-      <h2>21 mods, each with its own switch</h2>
+      <h2>45 mods, each with its own switch</h2>
       <p><strong>On your screen:</strong> FPS, CPS, ping, keystrokes, armour, potion effects, combo and more. Move and resize every part, and pick its colours.</p>
-      <p><strong>In the game:</strong> FPS Boost, zoom, toggle sprint, crosshair, particles, motion blur, and time and weather.</p>
+      <p><strong>In the game:</strong> FPS Boost, fullbright, zoom, freelook, toggle sprint, crosshair, particles, motion blur, and time and weather.</p>
       <p><strong>Fair for everyone:</strong> nothing changes your reach, aim, knockback or clicks.</p>
     </div>
   </div>
@@ -108,7 +110,7 @@ nav a{font-size:15px}
   <div class="in">
     <h2>What happens with your data</h2>
     <dl>
-      <div><dt>Your login stays on your PC</dt><dd>The launcher keeps one login token, locked by Windows for your user account. Logging out deletes it.</dd></div>
+      <div><dt>Your login stays on your PC</dt><dd>The launcher keeps one login token for each account, locked by Windows for your user account. Logging out deletes it.</dd></div>
       <div><dt>We don't collect anything</dt><dd>The launcher has no tracking and sends us nothing about you or your account.</dd></div>
       <div><dt>Who it talks to</dt><dd>Microsoft, Xbox and Minecraft to log in, Mojang for the game, two public download sites (Sponge and Maven) for the parts that load the client, and GitHub for updates.</dd></div>
       <div><dt>Signed updates</dt><dd>The launcher updates itself, and only takes files that were signed by us.</dd></div>
