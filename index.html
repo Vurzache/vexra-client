@@ -4,126 +4,204 @@
 <meta charset="utf-8">
 <title>Vexra Client</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A client and launcher for Minecraft: Java Edition 1.8.9 and 1.7.10, made for the players of the Vexra practice server.">
-<meta name="theme-color" content="#061012">
+<meta name="description" content="A PvP client for Minecraft 1.8.9 and 1.7.10: more FPS, a HUD you can move, 45 mods, and skins and capes you change in the game. For Windows.">
+<meta name="theme-color" content="#070b0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vexra Client">
+<meta property="og:description" content="A PvP client for Minecraft 1.8.9 and 1.7.10: more FPS, a HUD you can move, 45 mods, and skins and capes you change in the game.">
+<meta property="og:url" content="https://vurzache.github.io/vexra-client/">
+<meta property="og:image" content="https://vurzache.github.io/vexra-client/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='36' fill='%2300AAAA'/%3E%3Cpath fill='%23061012' d='M20 30h48l29 60.7V168H86zM180 30h-48l-29 60.7V168h11z'/%3E%3C/svg%3E">
-<style>
-:root{color-scheme:dark;--ground:#061012;--card:#0e1a1d;--line:#1e2f33;--text:#f1f5f6;--muted:#a9b7bb;--main:#dfe5e8;--bright:#ffffff;--sign:Bahnschrift,"DIN Alternate","Avenir Next Condensed","Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ground);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--sign);font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(44px,6.4vw,76px)}
-h2{font-size:clamp(30px,3.6vw,44px)}
-h3{font-size:21px;line-height:1.25}
-p{margin:0;max-width:62ch}
-a{color:var(--bright);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--bright);outline-offset:4px;border-radius:4px}
-img{display:block;max-width:100%;height:auto}
-.in{width:min(1200px,100% - 40px);margin-inline:auto}
-.hero{position:relative;isolation:isolate;overflow:clip;padding-bottom:clamp(48px,7vw,96px)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0610128c,#06101299 55%,var(--ground)),linear-gradient(90deg,#061012e6,#06101266 60%,#06101226),url(background.jpg) center/cover}
-nav{display:flex;align-items:center;gap:28px;padding-block:22px}
-nav b{display:flex;align-items:center;gap:4px;margin-right:auto;font:700 22px/1 var(--sign);letter-spacing:.16em}
-nav svg{height:.72em;width:auto}
-h1 svg{height:.72em;width:auto;margin-right:.03em}
-.read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-nav a{color:var(--text);text-decoration:none;padding-block:10px}
-nav a:hover{color:var(--bright)}
-.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:clamp(28px,5vw,72px)}
-.first p{font-size:20px;margin-top:20px;color:#dbe5e7}
-.first .state{display:inline-block;margin-top:30px;padding:14px 20px;border-radius:10px;background:var(--main);color:var(--ground);font-size:17px;line-height:1.4}
-.state strong{display:block;font:700 20px/1.3 var(--sign)}
-.shot{border-radius:12px;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff1a}
-section{padding-block:clamp(56px,7vw,104px)}
-.login{background:var(--main);color:var(--ground)}
-.login ol{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,56px)}
-.login li{border-top:3px solid var(--ground);padding-top:18px}
-.login li p{margin-top:8px}
-.mods .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:center}
-.mods p{margin-top:18px;color:var(--muted)}
-.mods p strong{color:var(--text)}
-.data{background:var(--card);border-block:1px solid var(--line)}
-.data dl{margin:clamp(24px,3vw,40px) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(28px,5vw,80px)}
-dt{font:700 21px/1.25 var(--sign)}
-dd{margin:6px 0 0;color:var(--muted);max-width:58ch}
-footer{padding-block:40px 56px;color:var(--muted);font-size:15px}
-footer .in{display:grid;gap:10px}
-footer p{max-width:80ch}
-@media(max-width:860px){
-.first,.mods .in,.login ol,.data dl{grid-template-columns:minmax(0,1fr)}
-.mods .in>div{order:-1}
-}
-@media(max-width:520px){
-body{font-size:16px}
-nav{gap:18px}
-nav b{font-size:19px}
-nav a{font-size:15px}
-.first p{font-size:18px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="preload" as="image" href="art/skins.png">
+<link rel="stylesheet" href="page.css">
+<noscript><style>.dressing,.hud{display:none}</style></noscript>
 </head>
 <body>
-<header class="hero">
-  <nav class="in" aria-label="Page">
-    <b><svg viewBox="20 30 160 138" aria-hidden="true"><path fill="#fff" d="M20 30h48l29 60.7V168H86zM180 30h-48l-29 60.7V168h11z"/></svg><span aria-hidden="true">EXRA</span><span class="read">Vexra</span></b>
-    <a href="#login">Login</a>
-    <a href="#mods">Mods</a>
-    <a href="#data">Your data</a>
-  </nav>
-  <div class="in first">
-    <div>
-      <h1><span aria-hidden="true"><svg viewBox="20 30 160 138"><path fill="#fff" d="M20 30h48l29 60.7V168H86z"/><path fill="#bfc8cc" d="M180 30h-48l-29 60.7V168h11z"/></svg>exra Client</span><span class="read">Vexra Client</span></h1>
-      <p>A client and launcher for Minecraft: Java Edition 1.8.9 and 1.7.10, made for the players of the Vexra practice server.</p>
-      <p class="state"><strong>Not out yet</strong>The download will be here once logging in is approved by Mojang.</p>
-    </div>
-    <img class="shot" src="launcher.jpg" width="1000" height="584" alt="The Vexra Launcher: a window with the V logo and a button that says Log in with your Microsoft account.">
+<svg width="0" height="0" class="read" aria-hidden="true"><symbol id="v" viewBox="20 30 160 138"><path d="M20 30h48l29 60.7V168H86z"/><path d="M180 30h-48l-29 60.7V168h11z" opacity=".78"/></symbol></svg>
+
+<nav aria-label="Page"><div class="in">
+  <a class="name" href="#top" aria-label="Vexra Client, to the top"><svg aria-hidden="true"><use href="#v"/></svg>EXRA</a>
+  <a href="#speed">Speed</a>
+  <a href="#hud">HUD</a>
+  <a href="#inside">Inside</a>
+  <a href="#mods">Mods</a>
+  <a href="#questions">Questions</a>
+  <a class="button small" href="#download">Download</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="in">
+  <div class="words">
+    <h1><span class="read">Vexra Client</span><span aria-hidden="true"><svg><use href="#v"/></svg>exra Client</span></h1>
+    <p>A PvP client for Minecraft 1.8.9 and 1.7.10. More FPS, a HUD you can move, 45 mods, and skins and capes you change in the game.</p>
+    <a class="button get" href="Vexra-Launcher.zip" download><b>Download for Windows</b><span>Version 0.5.0, 33 MB</span></a>
+    <p class="note">You need Minecraft: Java Edition on your Microsoft account.</p>
   </div>
-</header>
+  <div class="dressing">
+    <canvas id="player" role="img" tabindex="0" aria-label="A Minecraft character wearing the chosen skin and cape. The arrow keys turn it."></canvas>
+    <div class="wardrobe">
+      <div role="group" aria-label="Skin" id="skins"></div>
+      <div role="group" aria-label="Cape" id="capes"></div>
+    </div>
+  </div>
+</div></header>
 
 <main>
-<section class="login" id="login">
-  <div class="in">
-    <h2>You need your own Minecraft account</h2>
-    <ol>
-      <li><h3>Log in with Microsoft</h3><p>The launcher opens Microsoft's own login page in your browser. It never sees your password. Add more accounts the same way and switch between them, also in the game.</p></li>
-      <li><h3>It checks that you own the game</h3><p>Minecraft's servers confirm that the account has Java Edition. Without that, the game does not start.</p></li>
-      <li><h3>Play</h3><p>The launcher gets Minecraft from Mojang's servers, checks every file and starts it. The game itself is not part of our download.</p></li>
-    </ol>
+<section class="speed" id="speed"><div class="in">
+  <div>
+    <h2>81 FPS where plain Minecraft gets 45</h2>
+    <p>The client draws the same picture with less work. Every part of that has its own switch, and players and their names are never hidden while you could see them.</p>
+    <ul>
+      <li>The world goes to the graphics card in large pieces.</li>
+      <li>Items and enchanted armour stay on the card instead of being built again for every frame.</li>
+      <li>The game goes before other programs while you play, and slows down when you switch to another window.</li>
+    </ul>
   </div>
-</section>
+  <figure>
+    <figcaption>Average FPS in the Vexra lobby</figcaption>
+    <dl class="bars">
+      <div class="ours"><dt>Vexra Client</dt><dd style="--w:1"><i></i>81</dd></div>
+      <div><dt>OptiFine</dt><dd style="--w:.84"><i></i>68</dd></div>
+      <div><dt>Plain Minecraft</dt><dd style="--w:.552"><i></i>45</dd></div>
+    </dl>
+    <p class="fine">Measured by us on 25 December 2026 in Minecraft 1.8.9 at 1280x720, on a laptop with an i5-7440HQ and a GeForce 930MX, looking in two directions. Your PC will give other numbers. On 1.7.10 the client is about as fast as the plain game.</p>
+  </figure>
+</div></section>
 
-<section class="mods" id="mods">
+<section class="hud" id="hud">
   <div class="in">
-    <img class="shot" src="mods.jpg" width="1600" height="900" loading="lazy" alt="The mod menu in the game, with a switch for each mod: FPS Boost, Particles, World Details, FPS, CPS, Ping, Keystrokes, Combo, Reach Display, Pearl Cooldown, Armour Status and Potion Effects.">
-    <div>
-      <h2>45 mods, each with its own switch</h2>
-      <p><strong>On your screen:</strong> FPS, CPS, ping, keystrokes, armour, potion effects, combo and more. Move and resize every part, and pick its colours.</p>
-      <p><strong>In the game:</strong> FPS Boost, fullbright, zoom, freelook, toggle sprint, crosshair, particles, motion blur, and time and weather.</p>
-      <p><strong>Fair for everyone:</strong> nothing changes your reach, aim, knockback or clicks.</p>
+    <h2>Put your HUD where you want it</h2>
+    <p><span class="mouse">Try it: drag the pieces, press W A S D, click, or hold C to zoom.</span><span class="touch">Try it: drag the pieces, tap the picture, or hold the zoom button.</span> The FPS, clicks and time are your own.</p>
+  </div>
+  <div class="stage" id="stage">
+    <div class="world"></div>
+    <div class="cross" aria-hidden="true"></div>
+    <span class="guide" hidden></span>
+    <div class="bar" role="toolbar" aria-label="HUD style">
+      <div role="group" aria-label="Colour" id="tints"></div>
+      <button type="button" id="boxes" aria-pressed="true">Boxes</button>
+      <button type="button" id="zoom">Hold to zoom</button>
+      <button type="button" id="back">Put back</button>
     </div>
   </div>
 </section>
 
-<section class="data" id="data">
-  <div class="in">
-    <h2>What happens with your data</h2>
+<section class="inside" id="inside"><div class="in">
+  <h2>A look inside</h2>
+  <div class="tour">
+    <article><div><h3>The first screen</h3><p>Your own skin and cape, and the menu in one of four styles.</p></div><img src="art/first.jpg" width="1440" height="810" alt="The client's first screen: the Vexra logo, buttons for Singleplayer and Multiplayer, and the player in their skin and cape." loading="lazy"></article>
+    <article><div><h3>The mod menu</h3><p>Right Shift opens it. Search, switch mods on and off, mark your favourites, and save a profile for every kit.</p></div><img src="art/mods.jpg" width="1440" height="810" alt="The mod menu: cards with an icon, a name and a switch for each mod." loading="lazy"></article>
+    <article><div><h3>Settings for each mod</h3><p>Sizes, colours, letters and boxes, with a preview next to them.</p></div><img src="art/keystrokes.jpg" width="1440" height="810" alt="The settings of Keystrokes with switches, sliders and a preview of the keys." loading="lazy"></article>
+    <article><div><h3>Skins and capes</h3><p>Try them on before you save. Ten Vexra capes are ready to wear, or make your own. Other players with the client see them on the Vexra server.</p></div><img src="art/capes.jpg" width="1440" height="810" alt="The Capes page: ten Vexra capes and the player seen from behind." loading="lazy"></article>
+    <article><div><h3>The launcher</h3><p>Pick 1.8.9 or 1.7.10 and press PLAY. It gets the game and Java, keeps itself up to date, and switches between your accounts.</p></div><img src="art/launcher.jpg" width="1600" height="977" alt="The launcher's Skins page: recent skins in a grid, and the player wearing one of them." loading="lazy"></article>
+  </div>
+</div></section>
+
+<section class="mods" id="mods"><div class="in">
+  <div class="head">
+    <h2>45 mods, each with its own settings</h2>
+    <p>They show you things, hold a key you could hold, or send a message you wrote. Nothing changes your reach, aim, knockback or clicks.</p>
+  </div>
+  <div class="filter" hidden>
+    <div role="group" aria-label="Kind of mod" id="kinds"></div>
+    <label><span class="read">Search the mods</span><input type="search" id="search" placeholder="Search" autocomplete="off"></label>
+  </div>
+  <ul class="list" id="list">
+<!-- mods -->
+<li data-kind="Gameplay"><i style="--x:2;--y:2"></i><div><h3>FPS Boost</h3><p>The same picture with less work.</p></div></li>
+<li data-kind="Visuals"><i style="--x:3;--y:5"></i><div><h3>Particles <small>1.8.9 only</small></h3><p>Which particles you see, and how many.</p></div></li>
+<li data-kind="Visuals"><i style="--x:4;--y:5"></i><div><h3>World Details <small>1.8.9 only</small></h3><p>Switch off what you don't need to see.</p></div></li>
+<li data-kind="HUD"><i style="--x:0;--y:0"></i><div><h3>FPS</h3><p>Frames per second.</p></div></li>
+<li data-kind="HUD"><i style="--x:1;--y:0"></i><div><h3>CPS</h3><p>Your clicks per second.</p></div></li>
+<li data-kind="HUD"><i style="--x:2;--y:0"></i><div><h3>Ping</h3><p>Your delay to the server.</p></div></li>
+<li data-kind="HUD"><i style="--x:4;--y:0"></i><div><h3>Keystrokes</h3><p>Shows the keys you press.</p></div></li>
+<li data-kind="HUD"><i style="--x:0;--y:1"></i><div><h3>Combo</h3><p>Hits in a row without being hit.</p></div></li>
+<li data-kind="HUD"><i style="--x:1;--y:1"></i><div><h3>Reach Display</h3><p>How far away your last hit was.</p></div></li>
+<li data-kind="HUD"><i style="--x:5;--y:6"></i><div><h3>Pearl Cooldown</h3><p>When you can throw the next pearl.</p></div></li>
+<li data-kind="HUD"><i style="--x:5;--y:0"></i><div><h3>Armour Status</h3><p>Your armour and how much is left.</p></div></li>
+<li data-kind="HUD"><i style="--x:6;--y:0"></i><div><h3>Potion Effects</h3><p>Your effects and how long they last.</p></div></li>
+<li data-kind="HUD"><i style="--x:3;--y:1"></i><div><h3>Pot Counter</h3><p>Pots, soup, apples and pearls left.</p></div></li>
+<li data-kind="HUD"><i style="--x:4;--y:1"></i><div><h3>Scoreboard</h3><p>The server's scoreboard, your way.</p></div></li>
+<li data-kind="HUD"><i style="--x:3;--y:0"></i><div><h3>Coordinates</h3><p>Where you are.</p></div></li>
+<li data-kind="HUD"><i style="--x:2;--y:1"></i><div><h3>Direction</h3><p>A compass that turns with you.</p></div></li>
+<li data-kind="HUD"><i style="--x:6;--y:5"></i><div><h3>Session Stats</h3><p>Wins, losses, best combo and more since you started.</p></div></li>
+<li data-kind="HUD"><i style="--x:7;--y:8"></i><div><h3>Item Counter</h3><p>How many of the item in your hand are left.</p></div></li>
+<li data-kind="HUD"><i style="--x:0;--y:2"></i><div><h3>Clock</h3><p>The real time.</p></div></li>
+<li data-kind="HUD"><i style="--x:4;--y:3"></i><div><h3>Server</h3><p>The server you are on.</p></div></li>
+<li data-kind="HUD"><i style="--x:4;--y:8"></i><div><h3>Speed</h3><p>How fast you move.</p></div></li>
+<li data-kind="HUD"><i style="--x:5;--y:8"></i><div><h3>Saturation</h3><p>What keeps your food bar full.</p></div></li>
+<li data-kind="HUD"><i style="--x:6;--y:8"></i><div><h3>Stopwatch</h3><p>Measure a time with a key.</p></div></li>
+<li data-kind="HUD"><i style="--x:3;--y:8"></i><div><h3>Memory</h3><p>How much memory the game uses.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:7;--y:0"></i><div><h3>Toggle Sprint</h3><p>Sprint or sneak without holding the key, and see which.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:5;--y:1"></i><div><h3>Zoom</h3><p>Look closer with a key.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:5;--y:7"></i><div><h3>Freelook</h3><p>Look around without turning. Not on Hypixel, which bans it.</p></div></li>
+<li data-kind="Visuals"><i style="--x:3;--y:7"></i><div><h3>Fullbright</h3><p>See in the dark, as bright as you like.</p></div></li>
+<li data-kind="Visuals"><i style="--x:0;--y:8"></i><div><h3>Hitboxes</h3><p>The box around players, in your colours.</p></div></li>
+<li data-kind="Visuals"><i style="--x:5;--y:2"></i><div><h3>Clear View</h3><p>Lower fire, less shake, no water in the way.</p></div></li>
+<li data-kind="Visuals"><i style="--x:4;--y:7"></i><div><h3>FOV Changes</h3><p>A steady view with speed, sprint or a bow.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:6;--y:7"></i><div><h3>Quick Messages</h3><p>Keys for commands and messages you use a lot.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:7;--y:7"></i><div><h3>Auto GG</h3><p>Says gg when a match is over.</p></div></li>
+<li data-kind="Visuals"><i style="--x:6;--y:0"></i><div><h3>Pot Colours</h3><p>Each potion's colour behind it.</p></div></li>
+<li data-kind="Visuals"><i style="--x:1;--y:8"></i><div><h3>TNT Timer</h3><p>The seconds until TNT goes off.</p></div></li>
+<li data-kind="Visuals"><i style="--x:2;--y:8"></i><div><h3>Lying Items <small>1.8.9 only</small></h3><p>Items lie on the ground instead of floating.</p></div></li>
+<li data-kind="Visuals"><i style="--x:6;--y:1"></i><div><h3>Crosshair</h3><p>A crosshair in your own shape.</p></div></li>
+<li data-kind="Visuals"><i style="--x:2;--y:5"></i><div><h3>Motion Blur</h3><p>Makes quick turns look smoother.</p></div></li>
+<li data-kind="Visuals"><i style="--x:7;--y:1"></i><div><h3>1.7 Animations <small>1.8.9 only</small></h3><p>How fighting looked in 1.7.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:4;--y:6"></i><div><h3>Tab List <small>1.8.9 only</small></h3><p>Ping in numbers, faces and more.</p></div></li>
+<li data-kind="Visuals"><i style="--x:0;--y:6"></i><div><h3>Hit Colour</h3><p>The colour of someone who is hurt.</p></div></li>
+<li data-kind="Visuals"><i style="--x:1;--y:6"></i><div><h3>Block Outline</h3><p>The lines around the block you look at.</p></div></li>
+<li data-kind="Visuals"><i style="--x:2;--y:6"></i><div><h3>Name Tags</h3><p>The names above players.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:3;--y:6"></i><div><h3>Chat</h3><p>Repeated lines in one, times, your name marked.</p></div></li>
+<li data-kind="Visuals"><i style="--x:0;--y:2"></i><div><h3>Time &amp; Weather</h3><p>Your own time of day, and no rain.</p></div></li>
+<!-- /mods -->
+  </ul>
+  <p class="none" role="status" hidden>No mod with that name.</p>
+  <button type="button" class="button plain" id="more" hidden>Show all 45</button>
+</div></section>
+
+<section class="download" id="download"><div class="in">
+  <div>
+    <h2>Get the client</h2>
+    <a class="button get" href="Vexra-Launcher.zip" download><b>Download for Windows</b><span>Version 0.5.0, 33 MB</span></a>
+    <p class="started" role="status"></p>
+    <details><summary>Check the file</summary><p>Its SHA-256 is <code>73dca0d639032618f7b1a759c1816c6c78085154548a4796f992e347d0026a94</code></p></details>
+  </div>
+  <ol>
+    <li><h3>Unpack the zip</h3><p>Right-click it and choose <b>Extract All</b>. The launcher doesn't start from inside the zip.</p></li>
+    <li><h3>Open Vexra Launcher</h3><p>Windows may warn you, because the program isn't signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+    <li><h3>Log in and press PLAY</h3><p>You log in on Microsoft's own page, so we never see your password. The first start takes a while, because the game comes from Mojang.</p></li>
+  </ol>
+</div></section>
+
+<section class="ask" id="questions"><div class="in">
+  <div>
+    <h2>Questions</h2>
+    <details><summary>Do I have to own Minecraft?</summary><p>Yes. The launcher asks Minecraft's servers whether your account has Java Edition, and only then starts the game.</p></details>
+    <details><summary>Does it change my normal Minecraft?</summary><p>No. The client has a folder of its own. Your normal launcher, worlds and settings stay as they are.</p></details>
+    <details><summary>Can I use OptiFine with it?</summary><p>Yes, for 1.8.9, with your own copy. Switch it on in the launcher's settings. A few of our mods are left out then, because OptiFine does the same.</p></details>
+    <details><summary>Am I allowed to use it on other servers?</summary><p>Every server has its own rules, so check them first. Freelook doesn't work on Hypixel, which bans it.</p></details>
+    <details><summary>Is there a version for Mac or Linux?</summary><p>No, only for Windows.</p></details>
+    <details><summary>How do I get rid of it?</summary><p>Delete the folder you unpacked, and the folder <code>%APPDATA%\VexraClient</code>.</p></details>
+  </div>
+  <div id="data">
+    <h2>Your data</h2>
     <dl>
-      <div><dt>Your login stays on your PC</dt><dd>The launcher keeps one login token for each account, locked by Windows for your user account. Logging out deletes it.</dd></div>
-      <div><dt>We don't collect anything</dt><dd>The launcher has no tracking and sends us nothing about you or your account.</dd></div>
-      <div><dt>Who it talks to</dt><dd>Microsoft, Xbox and Minecraft to log in, Mojang for the game, two public download sites (Sponge and Maven) for the parts that load the client, and GitHub for updates.</dd></div>
-      <div><dt>Signed updates</dt><dd>The launcher updates itself, and only takes files that were signed by us.</dd></div>
+      <dt>Your login stays on your PC</dt><dd>The launcher keeps one login token for each account, locked by Windows for your user account. Logging out deletes it.</dd>
+      <dt>We don't collect anything</dt><dd>The launcher and this page have no tracking. We get nothing about you or your account.</dd>
+      <dt>Who the launcher talks to</dt><dd>Microsoft, Xbox and Minecraft to log in, Mojang for the game and your skin, two public download sites (Sponge and Maven) for the parts that load the client, and GitHub for updates.</dd>
+      <dt>Signed updates</dt><dd>The launcher only takes updates that were signed by us.</dd>
     </dl>
   </div>
-</section>
+</div></section>
 </main>
 
-<footer>
-  <div class="in">
-    <p>Questions or problems: <a href="https://github.com/Vurzache/vexra-client/issues">write to us on GitHub</a>.</p>
-    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
-  </div>
-</footer>
+<footer><div class="in">
+  <p>Problems or ideas? <a href="https://github.com/Vurzache/vexra-client/issues">Write to us on GitHub</a>. The server is at <a href="https://vexra.club">vexra.club</a>.</p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</div></footer>
+<script src="player.js"></script>
+<script src="page.js"></script>
 </body>
 </html>
