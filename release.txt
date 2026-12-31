@@ -1,10 +1,10 @@
-signature Ta0ZQzW3BNCviYzaq28KWIQL+WiiNyGuvoFIJ8jSiMdi5OeuPrLILRka5VJ0188Voxl6BhV9ffYWGS1EcPNsDg==
+signature fSA9LNmcSxgksELepd+oIWh0OUM8LgfsceyH/bTchhOrq43HLzc71JSpqcBxhWZxy5mwrnD2jy2pLYmbrSTYAw==
 vexra-release 1
-version 0.5.0
+version 0.6.0
 needs 1
 file d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e 258075 gson-2.8.9.jar
 file b308faebfe4ed409de8410e0a632d164b2126b035f6eacff968d3908cafb4d9e 1506993 jna-5.5.0.jar
 file 24d81621f82ac29fcdd9a74116031f5907a2343158e616f4573bbfa2434ae0d5 2681931 jna-platform-5.5.0.jar
-file 508db4b8e905250a1f3a1aeebc3ac8d557053b8a32a927794b0bb3558f4851ca 763334 vexra-client-1.7.10.jar
-file 5bc6bcaea798c9b6db0b0c4e1a0411076e061a9acd2c8a2c5fe6b64c108b8017 844705 vexra-client.jar
-file 4f93b3afd60b04550c50b64347eb68b4b522fa42ef06956bf5f68d8cc3305e0d 313335 vexra-launcher-0.5.0.jar
+file 6bc358f38bc707c9186e7d2919e0142e98f4bd0e1f1ccaa0c4543773389c671f 772924 vexra-client-1.7.10.jar
+file 91f9b03471a5eca7b26d8793c42da88d0a9cc7e063954d5f05ea5f0d6e518f6c 854265 vexra-client.jar
+file 6d0ee1495e16bfd95641aef6abf13d7a100b02613e51ca4a88088962915a4354 324084 vexra-launcher-0.6.0.jar
