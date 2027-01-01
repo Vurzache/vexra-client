@@ -22,9 +22,9 @@ nav{position:sticky;top:0;z-index:5;background:var(--ground);border-bottom:1px s
 nav .in{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px);min-height:60px}
 nav a{text-decoration:none;font-size:16px;padding-block:12px}
 nav a:not(.button):hover{text-decoration:underline}
-nav .name{display:flex;align-items:center;gap:5px;margin-right:auto;font:700 21px/1 var(--sign);letter-spacing:.14em}
+nav .name{display:flex;align-items:center;gap:9px;margin-right:auto;font:700 21px/1 var(--sign);letter-spacing:.14em}
 nav .name:hover{text-decoration:none!important}
-nav .name svg{width:.82em;height:.71em;fill:#fff}
+nav .name svg{width:1.42em;height:1.3em}
 
 .button{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;background:var(--white);color:var(--ink);text-decoration:none;font-weight:600;transition:background .15s}
 .button:hover{background:#fff}
@@ -39,7 +39,7 @@ nav .name svg{width:.82em;height:.71em;fill:#fff}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#070b0d00 70%,var(--ground)),linear-gradient(90deg,#070b0dd9,#070b0d8c 45%,#070b0d1f 75%),url(background.jpg) center/cover}
 .hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(820px,100svh - 60px);padding-block:36px 48px}
 h1{font-size:clamp(46px,7vw,92px);white-space:nowrap}
-h1 svg{width:.84em;height:.725em;fill:#fff;margin-right:.03em}
+h1 svg{width:1.3em;height:1.2em;margin-right:.2em;vertical-align:-.235em}
 .hero .words p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;margin-top:22px;max-width:36ch}
 .hero .get{margin-top:32px}
 .hero .words .note{font-size:15.5px;margin-top:14px;color:#cfd9dc}
