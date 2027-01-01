@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Vexra Client</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A PvP client for Minecraft 1.8.9 and 1.7.10: more FPS, a HUD you can move, 45 mods, and skins and capes you change in the game. For Windows.">
+<meta name="description" content="A PvP client for Minecraft 1.8.9 and 1.7.10: more FPS, a HUD you can move, 47 mods, and skins and capes you change in the game. For Windows.">
 <meta name="theme-color" content="#070b0d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Vexra Client">
-<meta property="og:description" content="A PvP client for Minecraft 1.8.9 and 1.7.10: more FPS, a HUD you can move, 45 mods, and skins and capes you change in the game.">
+<meta property="og:description" content="A PvP client for Minecraft 1.8.9 and 1.7.10: more FPS, a HUD you can move, 47 mods, and skins and capes you change in the game.">
 <meta property="og:url" content="https://vurzache.github.io/vexra-client/">
 <meta property="og:image" content="https://vurzache.github.io/vexra-client/art/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -35,8 +35,8 @@
 <header class="hero" id="top"><div class="in">
   <div class="words">
     <h1><span class="read">Vexra Client</span><span aria-hidden="true"><svg><use href="#v"/></svg>exra Client</span></h1>
-    <p>A PvP client for Minecraft 1.8.9 and 1.7.10. More FPS, a HUD you can move, 45 mods, and skins and capes you change in the game.</p>
-    <a class="button get" href="Vexra-Setup.exe" download><b>Download for Windows</b><span>Version 0.6.0, 34 MB</span></a>
+    <p>A PvP client for Minecraft 1.8.9 and 1.7.10. More FPS, a HUD you can move, 47 mods, and skins and capes you change in the game.</p>
+    <a class="button get" href="Vexra-Setup.exe" download><b>Download for Windows</b><span>Version 0.8.0, 34 MB</span></a>
     <p class="note">You need Minecraft: Java Edition on your Microsoft account.</p>
   </div>
   <div class="dressing">
@@ -95,14 +95,15 @@
     <article><div><h3>The mod menu</h3><p>Right Shift opens it. Search, switch mods on and off, mark your favourites, and save a profile for every kit.</p></div><img src="art/mods.jpg" width="1440" height="810" alt="The mod menu: cards with an icon, a name and a switch for each mod." loading="lazy"></article>
     <article><div><h3>Settings for each mod</h3><p>Sizes, colours, letters and boxes, with a preview next to them.</p></div><img src="art/keystrokes.jpg" width="1440" height="810" alt="The settings of Keystrokes with switches, sliders and a preview of the keys." loading="lazy"></article>
     <article><div><h3>Skins and capes</h3><p>Try them on before you save. Ten Vexra capes are ready to wear, or make your own. Other players with the client see them on the Vexra server.</p></div><img src="art/capes.jpg" width="1440" height="810" alt="The Capes page: ten Vexra capes and the player seen from behind." loading="lazy"></article>
+    <article><div><h3>Builds and places</h3><p>Copy a build, see it in the world before you place a block, or paste it in your own worlds. Waypoints show you the way back.</p></div><img src="art/build.jpg" width="1440" height="810" alt="A see-through house standing in the world before it is built, and a waypoint with its name and distance." loading="lazy"></article>
     <article><div><h3>The launcher</h3><p>Pick 1.8.9 or 1.7.10 and press PLAY. It gets the game and Java, keeps itself up to date, and switches between your accounts.</p></div><img src="art/launcher.jpg" width="1600" height="977" alt="The launcher's Skins page: recent skins in a grid, and the player wearing one of them." loading="lazy"></article>
   </div>
 </div></section>
 
 <section class="mods" id="mods"><div class="in">
   <div class="head">
-    <h2>45 mods, each with its own settings</h2>
-    <p>They show you things, hold a key you could hold, or send a message you wrote. Nothing changes your reach, aim, knockback or clicks.</p>
+    <h2>47 mods, each with its own settings</h2>
+    <p>They show you things, hold a key you could hold, or send a message you wrote. Nothing changes your reach, aim, knockback or clicks. Schematics also builds, but only in your own worlds and where the Vexra server lets you.</p>
   </div>
   <div class="filter" hidden>
     <div role="group" aria-label="Kind of mod" id="kinds"></div>
@@ -134,6 +135,8 @@
 <li data-kind="HUD"><i style="--x:5;--y:8"></i><div><h3>Saturation</h3><p>What keeps your food bar full.</p></div></li>
 <li data-kind="HUD"><i style="--x:6;--y:8"></i><div><h3>Stopwatch</h3><p>Measure a time with a key.</p></div></li>
 <li data-kind="HUD"><i style="--x:3;--y:8"></i><div><h3>Memory</h3><p>How much memory the game uses.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:3;--y:9"></i><div><h3>Schematics</h3><p>Copy and paste builds, see where every block goes, and use the files in WorldEdit.</p></div></li>
+<li data-kind="Gameplay"><i style="--x:2;--y:9"></i><div><h3>Waypoints</h3><p>Mark places and find your way back to them.</p></div></li>
 <li data-kind="Gameplay"><i style="--x:7;--y:0"></i><div><h3>Toggle Sprint</h3><p>Sprint or sneak without holding the key, and see which.</p></div></li>
 <li data-kind="Gameplay"><i style="--x:5;--y:1"></i><div><h3>Zoom</h3><p>Look closer with a key.</p></div></li>
 <li data-kind="Gameplay"><i style="--x:5;--y:7"></i><div><h3>Freelook</h3><p>Look around without turning. Not on Hypixel, which bans it.</p></div></li>
@@ -158,15 +161,15 @@
 <!-- /mods -->
   </ul>
   <p class="none" role="status" hidden>No mod with that name.</p>
-  <button type="button" class="button plain" id="more" hidden>Show all 45</button>
+  <button type="button" class="button plain" id="more" hidden>Show all 47</button>
 </div></section>
 
 <section class="download" id="download"><div class="in">
   <div>
     <h2>Get the client</h2>
-    <a class="button get" href="Vexra-Setup.exe" download><b>Download for Windows</b><span>Version 0.6.0, 34 MB</span></a>
+    <a class="button get" href="Vexra-Setup.exe" download><b>Download for Windows</b><span>Version 0.8.0, 34 MB</span></a>
     <p class="started" role="status"></p>
-    <details><summary>Check the file</summary><p>Its SHA-256 is <code>aaef84517f769e29b4cd2ece13074402953d0923342f7d6a659b220a38f45aad</code></p></details>
+    <details><summary>Check the file</summary><p>Its SHA-256 is <code>03dedc53d59ddfe6421c1f562be0246a9cdfd3ad2a4730169e1e4c2cfba0ea70</code></p></details>
   </div>
   <ol>
     <li><h3>Open Vexra-Setup</h3><p>Windows may warn you, because the program isn't signed yet. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
@@ -181,6 +184,7 @@
     <details><summary>Do I have to own Minecraft?</summary><p>Yes. The launcher asks Minecraft's servers whether your account has Java Edition, and only then starts the game.</p></details>
     <details><summary>Does it change my normal Minecraft?</summary><p>Your worlds, resource packs, servers and screenshots are the same in both, so you find everything in the client right away. Your normal launcher and its settings stay as they are, and the client doesn't open worlds from newer versions, because that would break them. You can switch the sharing off in the launcher's settings.</p></details>
     <details><summary>Can I use OptiFine with it?</summary><p>Yes, for 1.8.9, with your own copy. Switch it on in the launcher's settings. A few of our mods are left out then, because OptiFine does the same.</p></details>
+    <details><summary>Can I paste a build on a server?</summary><p>On the Vexra server, yes, if your rank lets you, and without Creative. On other servers it shows you where each block goes, and you place them yourself. Some servers don't allow mods like this, so read their rules first.</p></details>
     <details><summary>Am I allowed to use it on other servers?</summary><p>Every server has its own rules, so check them first. Freelook doesn't work on Hypixel, which bans it.</p></details>
     <details><summary>Is there a version for Mac or Linux?</summary><p>No, only for Windows.</p></details>
     <details><summary>How do I get rid of it?</summary><p>Open <b>Apps</b> in Windows' settings, pick Vexra Launcher and choose <b>Uninstall</b>. Your worlds, screenshots and resource packs stay.</p></details>

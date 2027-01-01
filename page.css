@@ -123,7 +123,7 @@ figcaption{font:700 19px/1.3 var(--sign)}
 .tour img{margin-top:16px;border-radius:12px;box-shadow:0 0 0 1px #ffffff1f}
 .tour h3 button{all:unset;cursor:pointer}
 @media(min-width:901px){
-.tour.tabs{grid-template-columns:minmax(270px,4fr) minmax(0,10fr);grid-template-rows:repeat(5,auto) 1fr;gap:6px clamp(24px,3vw,48px)}
+.tour.tabs{grid-template-columns:minmax(270px,4fr) minmax(0,10fr);grid-template-rows:repeat(6,auto) 1fr;gap:6px clamp(24px,3vw,48px)}
 .tabs article{display:contents}
 .tabs article>div{position:relative;grid-column:1;padding:14px 18px;border-radius:12px;transition:background .15s}
 .tabs article>div:hover{background:var(--panel)}
@@ -133,7 +133,7 @@ figcaption{font:700 19px/1.3 var(--sign)}
 .tabs h3 button:focus-visible::after{outline:2px solid #fff;outline-offset:3px}
 .tabs p{display:none;font-size:16px;line-height:1.5}
 .tabs .open p{display:block}
-.tabs img{grid-area:1/2/7/3;align-self:start;margin:0;width:100%;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.tabs img{grid-area:1/2/8/3;align-self:start;margin:0;width:100%;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .tabs .open img{opacity:1;visibility:visible}
 }
 .touch{display:none}
