@@ -3,8 +3,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var all = function (selector, from) { return Array.prototype.slice.call((from || document).querySelectorAll(selector)); };
 
-  /** Buttons of which one is pressed. */
-  function choice(box, buttons, pick) {
+  /** Buttons of which one is pressed: the first, or the one at that place. */
+  function choice(box, buttons, pick, first) {
     buttons.forEach(function (button) {
       button.type = 'button';
       button.addEventListener('click', function () {
@@ -13,7 +13,7 @@
       });
       box.appendChild(button);
     });
-    buttons[0].setAttribute('aria-pressed', 'true');
+    buttons[first || 0].setAttribute('aria-pressed', 'true');
   }
   function button(name, inside, number) {
     var made = document.createElement('button');
@@ -36,14 +36,16 @@
     choice($('skins'), ['Scout', 'Blossom', 'Frost', 'Blaze'].map(function (name, i) { return button(name, '--n', i); }), function (picked) {
       player.wear(all('button', $('skins')).indexOf(picked));
       player.turn(-24);
-    });
+    }, 3);
     var bare = button('No cape', '--n', 0);
     bare.className = 'bare';
     choice($('capes'), ['Vexra', 'Night', 'Snow', 'Fire', 'Royal', 'Toxic', 'Ice', 'Rose', 'Arena', 'Gold'].map(function (name, i) { return button(name, '--n', i); }).concat(bare), function (picked) {
       var index = all('button', $('capes')).indexOf(picked);
       player.cape(index < 10 ? index : -1);
       player.turn(index < 10 ? 158 : -24);
-    });
+    }, 8);
+    player.wear(3);
+    player.cape(8);
   } else {
     all('.dressing')[0].hidden = true;
   }
