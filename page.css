@@ -37,7 +37,7 @@ nav .name .word{width:104px;height:31px}
 .button.plain:hover{background:#30262a}
 
 .hero{position:relative;isolation:isolate;overflow:clip}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0c0d00 70%,var(--ground)),linear-gradient(90deg,#0e0c0df2,#0e0c0dc7 38%,#0e0c0d33 72%,#0e0c0d59),url(background.jpg?v=2) 60% 40%/cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0c0d00 70%,var(--ground)),linear-gradient(90deg,#0e0c0dcc,#0e0c0d80 42%,#0e0c0d00 62%),url(background.jpg?v=3) 78% 50%/cover}
 .hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(820px,100svh - 60px);padding-block:36px 48px}
 h1{font-size:clamp(46px,7vw,92px);white-space:nowrap}
 h1 svg{width:.98em;height:1.24em;margin-right:.2em;vertical-align:-.3em}
@@ -175,7 +175,7 @@ nav a:not(.name,.button){display:none}
 }
 @media(max-width:680px){
 .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:40px 44px}
-.hero::before{background:linear-gradient(180deg,#0e0c0dbf,#0e0c0d80 55%,var(--ground)),url(background.jpg?v=2) 55% 50%/cover}
+.hero::before{background:linear-gradient(180deg,#0e0c0dd9,#0e0c0d99 45%,#0e0c0d1a 62%,#0e0c0d1a 88%,var(--ground)),url(background.jpg?v=3) 73% 100%/auto 78% no-repeat}
 #player{height:420px}
 }
 @media(max-width:560px){
