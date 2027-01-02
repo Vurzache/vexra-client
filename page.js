@@ -33,19 +33,17 @@
   // The character and what it wears. The names of the capes are those in the client.
   var player = window.VexraPlayer ? window.VexraPlayer($('player')) : null;
   if (player) {
-    choice($('skins'), ['Scout', 'Blossom', 'Frost', 'Blaze'].map(function (name, i) { return button(name, '--n', i); }), function (picked) {
+    choice($('skins'), ['Coil', 'Ash', 'Bone', 'Shadow'].map(function (name, i) { return button(name, '--n', i); }), function (picked) {
       player.wear(all('button', $('skins')).indexOf(picked));
       player.turn(-24);
-    }, 3);
+    });
     var bare = button('No cape', '--n', 0);
     bare.className = 'bare';
-    choice($('capes'), ['Vexra', 'Night', 'Snow', 'Fire', 'Royal', 'Toxic', 'Ice', 'Rose', 'Arena', 'Gold'].map(function (name, i) { return button(name, '--n', i); }).concat(bare), function (picked) {
+    choice($('capes'), ['Vexra', 'Night', 'Bone', 'Ember', 'Scales', 'Split', 'Pixel', 'Stealth', 'Arena', 'Gold'].map(function (name, i) { return button(name, '--n', i); }).concat(bare), function (picked) {
       var index = all('button', $('capes')).indexOf(picked);
       player.cape(index < 10 ? index : -1);
       player.turn(index < 10 ? 158 : -24);
-    }, 8);
-    player.wear(3);
-    player.cape(8);
+    });
   } else {
     all('.dressing')[0].hidden = true;
   }

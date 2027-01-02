@@ -37,7 +37,7 @@ nav .name .word{width:104px;height:31px}
 .button.plain:hover{background:#30262a}
 
 .hero{position:relative;isolation:isolate;overflow:clip}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0c0d00 70%,var(--ground)),linear-gradient(90deg,#0e0c0dcc,#0e0c0d80 42%,#0e0c0d00 62%),url(background.jpg?v=3) 78% 50%/cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0e0c0d00 70%,var(--ground)),linear-gradient(90deg,#0e0c0dd9,#0e0c0d99 40%,#0e0c0d00 64%),url(background.jpg?v=4) 84% 60%/cover}
 .hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;min-height:min(820px,100svh - 60px);padding-block:36px 48px}
 h1{font-size:clamp(46px,7vw,92px);white-space:nowrap}
 h1 svg{width:.98em;height:1.24em;margin-right:.2em;vertical-align:-.3em}
@@ -53,8 +53,8 @@ h1 svg{width:.98em;height:1.24em;margin-right:.2em;vertical-align:-.3em}
 .wardrobe button:hover{border-color:#ffffff66}
 .wardrobe button[aria-pressed=true]{border-color:var(--hot)}
 .wardrobe i{display:block;margin:4px;image-rendering:pixelated}
-#skins i{width:40px;height:40px;background:url(art/skins.png) calc(-320px * var(--n) - 200px) -40px/1280px 320px,url(art/skins.png) calc(-320px * var(--n) - 40px) -40px/1280px 320px}
-#capes i{width:20px;height:32px;margin:3px;image-rendering:auto;background:url(art/capes.png) -2px calc(-34px * var(--n) - 2px)/44px 340px}
+#skins i{width:40px;height:40px;background:url(art/skins.png?v=2) calc(-320px * var(--n) - 200px) -40px/1280px 320px,url(art/skins.png?v=2) calc(-320px * var(--n) - 40px) -40px/1280px 320px}
+#capes i{width:20px;height:32px;margin:3px;image-rendering:auto;background:url(art/capes.png?v=2) -2px calc(-34px * var(--n) - 2px)/44px 340px}
 #capes .bare i{background:linear-gradient(to top right,transparent 46%,#d6c9c5 46% 54%,transparent 54%)}
 
 .speed .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px);align-items:center}
@@ -168,6 +168,10 @@ footer{border-top:1px solid var(--line);padding-block:34px 48px;color:var(--soft
 footer .in{display:grid;gap:8px}
 footer p{max-width:none}
 
+/* On wide screens the picture stays with the player, who stands in front of the fangs. */
+@media(min-width:1400px){
+.hero::before{background:linear-gradient(180deg,#0e0c0d00 70%,var(--ground)),linear-gradient(90deg,var(--ground) calc(50% - 920px),#0e0c0db3 calc(50% - 480px),#0e0c0d00 calc(50% + 60px),#0e0c0d00 calc(50% + 600px),var(--ground) calc(50% + 760px)),url(background.jpg?v=4) calc(50% - 84px) 55%/1700px auto no-repeat}
+}
 @media(max-width:900px){
 .speed .in,.download .in,.ask .in{grid-template-columns:minmax(0,1fr)}
 #capes{max-width:230px}
@@ -175,7 +179,7 @@ nav a:not(.name,.button){display:none}
 }
 @media(max-width:680px){
 .hero .in{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:40px 44px}
-.hero::before{background:linear-gradient(180deg,#0e0c0dd9,#0e0c0d99 45%,#0e0c0d1a 62%,#0e0c0d1a 88%,var(--ground)),url(background.jpg?v=3) 73% 100%/auto 78% no-repeat}
+.hero::before{background:linear-gradient(180deg,var(--ground) 23%,#0e0c0d99 42%,#0e0c0d1a 58%,#0e0c0d1a 88%,var(--ground)),url(background.jpg?v=4) 83% 100%/auto 78% no-repeat}
 #player{height:420px}
 }
 @media(max-width:560px){

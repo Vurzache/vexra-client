@@ -99,8 +99,8 @@
       };
       image.src = address;
     }
-    picture('skins', 'art/skins.png', true);
-    picture('capes', 'art/capes.png', false);
+    picture('skins', 'art/skins.png?v=2', true);
+    picture('capes', 'art/capes.png?v=2', false);
 
     var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var skin = 0, cape = 0, seen = true, running = false, last = 0, age = 0;
